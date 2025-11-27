@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Todo{% else %}New Todo{% endif %}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <a href="javascript:history.back()" class="text-white text-decoration-none">&larr;</a>
+    <h1>{% if form.instance.pk %}Edit Todo{% else %}New Todo{% endif %}</h1>
+</div>
+
+<div class="container" style="padding-top: 2rem; padding-bottom: 3rem; max-width: 600px;">
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="mb-4">
+                    <label for="id_description" class="form-label" style="font-weight: 600; margin-bottom: 0.8rem; display: block;">Task Description</label>
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+                <div class="mb-4">
+                    <div class="form-check" style="display: flex; align-items: center;">
+                        {{ form.completed }}
+                        <label class="form-check-label" for="id_completed">Completed</label>
+                    </div>
+                    {{ form.completed.errors }}
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary" style="padding: 14px; font-size: 1.1rem;">Done</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

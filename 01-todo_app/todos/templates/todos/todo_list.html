@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}All Todos{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>All Todos</h1>
+    <p>{{ todos|length }} tasks</p>
+</div>
+
+<div class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+    <div class="row g-4">
+        {% for todo in todos %}
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="card" style="background: #fffbe7; min-height: 160px; border-left: 8px solid #FFD600; box-shadow: 0 4px 16px rgba(255, 214, 0, 0.08);">
+                <div class="card-body d-flex flex-column justify-content-between" style="height: 100%;">
+                    <div>
+                        <a href="{% url 'todo_detail' todo.pk %}" class="text-decoration-none" style="font-weight: 600; color: #b8860b; font-size: 1.1rem;">{{ todo.title }}</a>
+                        <p class="text-muted" style="margin-top: 0.5rem; font-size: 0.95rem;">{{ todo.description }}</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="badge bg-light text-dark">{% if todo.completed %}Done{% else %}Pending{% endif %}</span>
+                        <a href="{% url 'todo_delete' todo.pk %}" class="text-muted" style="font-size: 1.3rem; text-decoration: none; transition: all 0.3s ease;" onmouseover="this.style.color='#FF6B6B'" onmouseout="this.style.color='#a0aec0'">&times;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted" style="padding: 2rem;">
+            <p>No todos yet. Add your first task!</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-grid gap-2" style="margin-top: 2rem;">
+        <a href="{% url 'todo_create' %}" class="btn btn-primary">
+            <span style="font-size: 1.3rem; margin-right: 0.5rem;">+</span> Add a new todo
+        </a>
+    </div>
+</div>
+{% endblock %}

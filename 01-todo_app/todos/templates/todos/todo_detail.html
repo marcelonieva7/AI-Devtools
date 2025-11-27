@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Todo Detail{% endblock %}
+
+{% block content %}
+<div class="header">
+    <a href="{% url 'todo_list' %}" class="text-white text-decoration-none">&larr;</a>
+    <h1>Todo Detail</h1>
+</div>
+
+<div class="container" style="padding-top: 2rem; padding-bottom: 3rem; max-width: 600px;">
+    <div class="card" style="background: #fffbe7; border-left: 8px solid #FFD600; box-shadow: 0 4px 16px rgba(255, 214, 0, 0.08);">
+        <div class="card-body">
+            <h3 style="color: #b8860b; font-weight: 700;">{{ todo.title }}</h3>
+            <p class="text-muted" style="margin-top: 1rem; font-size: 1.1rem;">{{ todo.description }}</p>
+            <div class="mt-4 d-flex justify-content-between align-items-center">
+                <span class="badge bg-light text-dark">{% if todo.completed %}Done{% else %}Pending{% endif %}</span>
+                <div>
+                    <a href="{% url 'todo_update' todo.pk %}" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
